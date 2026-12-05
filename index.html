@@ -7,7 +7,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -19,205 +19,320 @@
         html, body {
             width: 100%;
             height: 100%;
-            background-color: #030303;
+            background-color: #040406;
             overflow: hidden;
             user-select: none;
             -webkit-font-smoothing: antialiased;
         }
 
+        /* Arka Plan Atmosferi, Hafif Izgara ve CRT Tarama Çizgileri */
         .stage {
             position: fixed;
             inset: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            perspective: 1000px;
-            background: radial-gradient(
-                circle at var(--mx, 50%) var(--my, 50%),
-                rgba(255, 255, 255, 0.06) 0%,
-                rgba(3, 3, 3, 1) 58%
-            );
-        }
-
-        .brand-container {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem 2.5rem;
-            transform-style: preserve-3d;
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            background:
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.045) 0%, rgba(4, 4, 6, 1) 70%);
             cursor: pointer;
         }
 
-        /* Merkezden açılan ince lazer/ışık çizgisi */
-        .horizon-line {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(
-                90deg,
-                transparent 0%,
-                rgba(255, 255, 255, 0.85) 50%,
-                transparent 100%
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0) 0px,
+                rgba(255, 255, 255, 0) 2px,
+                rgba(0, 0, 0, 0.32) 3px,
+                rgba(0, 0, 0, 0.32) 4px
             );
-            transform: translate(-50%, -50%) scaleX(0);
+        }
+
+        .vignette {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 11;
+            background: radial-gradient(circle at center, transparent 55%, rgba(0, 0, 0, 0.85) 100%);
+        }
+
+        /* Yatay Anlık Parazit Çizgisi */
+        .glitch-bar {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.16);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
             opacity: 0;
+            pointer-events: none;
+            z-index: 9;
+            animation: barFlicker 5s infinite;
+        }
+
+        /* Ana Glitch Tipografi Alanı */
+        .glitch-container {
+            position: relative;
+            z-index: 5;
+            padding: 2rem;
+            transition: transform 0.15s ease;
+        }
+
+        .glitch {
+            position: relative;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            font-size: clamp(3.8rem, 15.5vw, 11.5rem);
+            line-height: 1;
+            letter-spacing: 0.16em;
+            margin-right: -0.16em;
+            color: #ffffff;
+            text-transform: uppercase;
+            text-shadow:
+                0 0 24px rgba(255, 255, 255, 0.15),
+                -2px 0 rgba(255, 0, 60, 0.35),
+                2px 0 rgba(0, 240, 255, 0.35);
+            animation: mainJitter 4.2s infinite;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
             pointer-events: none;
         }
 
-        .stage.play .horizon-line {
-            animation: lineSweep 1.15s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        /* Kırmızı / Magenta Katman */
+        .glitch::before {
+            left: 3px;
+            color: #ffffff;
+            text-shadow: -3px 0 #ff003c;
+            clip-path: inset(0 0 0 0);
+            animation: glitchSliceTop 3.1s infinite linear alternate-reverse;
         }
 
-        .wordmark {
-            display: flex;
-            align-items: center;
-            font-family: 'Syne', sans-serif;
-            font-weight: 800;
-            font-size: clamp(3.2rem, 13.5vw, 10.5rem);
-            line-height: 1;
-            letter-spacing: 0.36em;
-            margin-right: -0.36em; /* letter-spacing optik merkezleme */
-            transition: letter-spacing 1.5s cubic-bezier(0.16, 1, 0.3, 1),
-                        margin-right 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        /* Camgöbeği / Cyan Katman */
+        .glitch::after {
+            left: -3px;
+            color: #ffffff;
+            text-shadow: 3px 0 #00f0ff;
+            clip-path: inset(0 0 0 0);
+            animation: glitchSliceBottom 2.7s infinite linear alternate-reverse;
         }
 
-        .stage.play .wordmark {
-            letter-spacing: 0.14em;
-            margin-right: -0.14em;
+        /* Yoğun Glitch Patlama Modu (Açılış & Tıklama) */
+        .glitch.burst {
+            animation: burstShake 0.12s infinite;
         }
 
-        .char-mask {
-            display: inline-block;
-            overflow: hidden;
-            padding: 0.08em 0.02em;
+        .glitch.burst::before {
+            left: 6px;
+            text-shadow: -5px 0 #ff003c;
+            animation: burstSlice1 0.14s infinite linear alternate-reverse;
         }
 
-        .char {
-            display: inline-block;
-            background: linear-gradient(
-                115deg,
-                #ffffff 0%,
-                #ffffff 42%,
-                #8f8f8f 50%,
-                #ffffff 58%,
-                #d4d4d4 100%
-            );
-            background-size: 240% 100%;
-            background-position: 100% 0;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            opacity: 0;
-            filter: blur(14px);
-            transform: translateY(115%) scale(0.9);
-            will-change: transform, opacity, filter, background-position;
+        .glitch.burst::after {
+            left: -6px;
+            text-shadow: 5px 0 #00f0ff;
+            animation: burstSlice2 0.12s infinite linear alternate-reverse;
         }
 
-        .stage.play .char {
-            animation:
-                charReveal 1.25s cubic-bezier(0.16, 1, 0.3, 1) var(--delay) forwards,
-                metallicShimmer 4.5s ease-in-out calc(var(--delay) + 1.4s) infinite;
+        /* Hover Etkileşimi */
+        .stage:hover .glitch::before {
+            left: 4px;
+            text-shadow: -4px 0 #ff003c;
         }
 
-        .char-mask:nth-child(1) .char { --delay: 0.18s; }
-        .char-mask:nth-child(2) .char { --delay: 0.26s; }
-        .char-mask:nth-child(3) .char { --delay: 0.34s; }
-        .char-mask:nth-child(4) .char { --delay: 0.42s; }
-        .char-mask:nth-child(5) .char { --delay: 0.50s; }
+        .stage:hover .glitch::after {
+            left: -4px;
+            text-shadow: 4px 0 #00f0ff;
+        }
 
-        @keyframes lineSweep {
-            0% {
-                transform: translate(-50%, -50%) scaleX(0);
-                opacity: 0;
+        @keyframes glitchSliceTop {
+            0%, 72% {
+                clip-path: inset(0 0 100% 0);
+                transform: translate(0);
             }
-            35% {
-                transform: translate(-50%, -50%) scaleX(1.05);
+            74% {
+                clip-path: inset(12% 0 68% 0);
+                transform: translate(-6px, -1px) skewX(-6deg);
+            }
+            76% {
+                clip-path: inset(58% 0 22% 0);
+                transform: translate(5px, 1px) skewX(4deg);
+            }
+            78% {
+                clip-path: inset(32% 0 48% 0);
+                transform: translate(-4px, 0);
+            }
+            80%, 100% {
+                clip-path: inset(0 0 100% 0);
+                transform: translate(0);
+            }
+        }
+
+        @keyframes glitchSliceBottom {
+            0%, 64% {
+                clip-path: inset(100% 0 0 0);
+                transform: translate(0);
+            }
+            66% {
+                clip-path: inset(65% 0 10% 0);
+                transform: translate(6px, 1px) skewX(6deg);
+            }
+            68% {
+                clip-path: inset(20% 0 58% 0);
+                transform: translate(-5px, -1px) skewX(-5deg);
+            }
+            70% {
+                clip-path: inset(44% 0 36% 0);
+                transform: translate(4px, 0);
+            }
+            72%, 100% {
+                clip-path: inset(100% 0 0 0);
+                transform: translate(0);
+            }
+        }
+
+        @keyframes mainJitter {
+            0%, 91%, 100% {
+                transform: translate(0, 0) skewX(0deg);
                 opacity: 1;
             }
-            100% {
-                transform: translate(-50%, -50%) scaleX(1.2);
-                opacity: 0;
+            92% {
+                transform: translate(-3px, 1px) skewX(-4deg);
+                opacity: 0.92;
+            }
+            93% {
+                transform: translate(3px, -1px) skewX(5deg);
+                opacity: 0.85;
+            }
+            94% {
+                transform: translate(-2px, 0) skewX(0deg);
+                opacity: 1;
             }
         }
 
-        @keyframes charReveal {
-            0% {
-                opacity: 0;
-                filter: blur(14px);
-                transform: translateY(115%) scale(0.9);
-            }
-            60% {
-                opacity: 1;
-                filter: blur(0);
-            }
-            100% {
-                opacity: 1;
-                filter: blur(0);
-                transform: translateY(0) scale(1);
-            }
+        @keyframes burstShake {
+            0% { transform: translate(-4px, 2px) skewX(-6deg); }
+            33% { transform: translate(4px, -2px) skewX(6deg); }
+            66% { transform: translate(-2px, -1px) skewX(-3deg); }
+            100% { transform: translate(3px, 1px) skewX(4deg); }
         }
 
-        @keyframes metallicShimmer {
-            0%, 65% {
-                background-position: 100% 0;
+        @keyframes burstSlice1 {
+            0% { clip-path: inset(8% 0 65% 0); transform: translate(-8px, 0); }
+            50% { clip-path: inset(48% 0 18% 0); transform: translate(8px, 0); }
+            100% { clip-path: inset(22% 0 52% 0); transform: translate(-5px, 0); }
+        }
+
+        @keyframes burstSlice2 {
+            0% { clip-path: inset(55% 0 12% 0); transform: translate(8px, 0); }
+            50% { clip-path: inset(15% 0 60% 0); transform: translate(-8px, 0); }
+            100% { clip-path: inset(38% 0 30% 0); transform: translate(6px, 0); }
+        }
+
+        @keyframes barFlicker {
+            0%, 84%, 100% {
+                opacity: 0;
+                top: 20%;
             }
-            100% {
-                background-position: -140% 0;
+            85% {
+                opacity: 0.8;
+                top: 34%;
+            }
+            86% {
+                opacity: 0.4;
+                top: 68%;
+            }
+            87% {
+                opacity: 0.9;
+                top: 51%;
+            }
+            88% {
+                opacity: 0;
             }
         }
     </style>
 </head>
 <body>
 
-    <main class="stage" id="stage">
-        <div class="brand-container" id="brand" title="Animasyonu tekrar oynat">
-            <div class="horizon-line"></div>
-            <h1 class="wordmark" aria-label="RVSTH">
-                <span class="char-mask"><span class="char">R</span></span>
-                <span class="char-mask"><span class="char">V</span></span>
-                <span class="char-mask"><span class="char">S</span></span>
-                <span class="char-mask"><span class="char">T</span></span>
-                <span class="char-mask"><span class="char">H</span></span>
-            </h1>
+    <main class="stage" id="stage" title="Glitch efektini tetikle">
+        <div class="glitch-bar" id="glitch-bar"></div>
+        <div class="glitch-container">
+            <h1 class="glitch" id="glitch-text" data-text="RVSTH" aria-label="RVSTH">RVSTH</h1>
         </div>
     </main>
 
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
     <script>
-        const stage = document.getElementById('stage');
-        const brand = document.getElementById('brand');
+        const targetWord = "RVSTH";
+        const glitchGlyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@*<>";
+        const glitchEl = document.getElementById("glitch-text");
+        const stageEl = document.getElementById("stage");
+        const barEl = document.getElementById("glitch-bar");
 
-        // Sayfa yüklendiğinde animasyonu başlat
-        requestAnimationFrame(() => {
-            stage.classList.add('play');
-        });
+        let scrambleTimer = null;
 
-        // Tıklandığında yazılış animasyonunu baştan oynat
-        brand.addEventListener('click', () => {
-            stage.classList.remove('play');
-            void stage.offsetWidth;
-            stage.classList.add('play');
-        });
+        function runGlitchDecode() {
+            clearInterval(scrambleTimer);
+            let iteration = 0;
 
-        // Fare hareketine göre hafif 3B eğim ve ışık takibi
-        window.addEventListener('mousemove', (e) => {
-            const xRatio = e.clientX / window.innerWidth;
-            const yRatio = e.clientY / window.innerHeight;
+            glitchEl.classList.add("burst");
+            barEl.style.top = `${Math.floor(Math.random() * 70 + 15)}%`;
 
-            stage.style.setProperty('--mx', `${(xRatio * 100).toFixed(1)}%`);
-            stage.style.setProperty('--my', `${(yRatio * 100).toFixed(1)}%`);
+            scrambleTimer = setInterval(() => {
+                const currentText = targetWord
+                    .split("")
+                    .map((char, index) => {
+                        if (index < iteration) {
+                            return targetWord[index];
+                        }
+                        return glitchGlyphs[Math.floor(Math.random() * glitchGlyphs.length)];
+                    })
+                    .join("");
 
-            const rotateY = (xRatio - 0.5) * 14;
-            const rotateX = (0.5 - yRatio) * 14;
-            brand.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-        });
+                glitchEl.textContent = currentText;
+                glitchEl.setAttribute("data-text", currentText);
 
-        window.addEventListener('mouseleave', () => {
-            brand.style.transform = 'rotateX(0deg) rotateY(0deg)';
-        });
+                if (iteration >= targetWord.length) {
+                    clearInterval(scrambleTimer);
+                    glitchEl.textContent = targetWord;
+                    glitchEl.setAttribute("data-text", targetWord);
+                    setTimeout(() => {
+                        glitchEl.classList.remove("burst");
+                    }, 160);
+                }
+
+                iteration += 1 / 4;
+            }, 38);
+        }
+
+        // Açılışta glitch çözümlemesini başlat
+        window.addEventListener("DOMContentLoaded", runGlitchDecode);
+
+        // Ekrana tıklandığında yeniden tetikle
+        stageEl.addEventListener("click", runGlitchDecode);
+
+        // Belirli aralıklarla rastgele kısa sinyal bozulması
+        setInterval(() => {
+            if (!glitchEl.classList.contains("burst") && Math.random() > 0.45) {
+                glitchEl.classList.add("burst");
+                setTimeout(() => {
+                    glitchEl.classList.remove("burst");
+                }, 140);
+            }
+        }, 3600);
     </script>
 
 </body>
