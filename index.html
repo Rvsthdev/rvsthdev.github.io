@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -70,15 +70,23 @@
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
         }
 
-        /* --- SOL ÜST SOCIAL DROPDOWN --- */
-        .social-nav {
+        /* --- ORTAK ÜST DROPDOWN STİLLERİ (SOL SOCIAL & SAĞ DİL) --- */
+        .top-dropdown {
             position: fixed;
             top: 2.2rem;
-            left: 2.5rem;
             z-index: 20;
         }
 
-        .social-trigger {
+        .social-nav {
+            left: 2.5rem;
+        }
+
+        .lang-nav {
+            right: 2.5rem;
+            text-align: right;
+        }
+
+        .dropdown-trigger {
             display: inline-flex;
             align-items: center;
             gap: 0.6rem;
@@ -96,7 +104,7 @@
             transition: color 0.3s ease;
         }
 
-        .social-trigger .chevron {
+        .dropdown-trigger .chevron {
             display: inline-block;
             font-size: 0.9rem;
             font-weight: 500;
@@ -104,18 +112,18 @@
             transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
         }
 
-        .social-nav:hover .social-trigger,
-        .social-nav.open .social-trigger {
+        .top-dropdown:hover .dropdown-trigger,
+        .top-dropdown.open .dropdown-trigger {
             color: #ffffff;
         }
 
-        .social-nav:hover .social-trigger .chevron,
-        .social-nav.open .social-trigger .chevron {
+        .top-dropdown:hover .dropdown-trigger .chevron,
+        .top-dropdown.open .dropdown-trigger .chevron {
             transform: rotate(90deg);
             color: #e6d5bc;
         }
 
-        .social-menu::before {
+        .dropdown-menu::before {
             content: "";
             position: absolute;
             top: -0.7rem;
@@ -124,11 +132,9 @@
             height: 0.7rem;
         }
 
-        .social-menu {
+        .dropdown-menu {
             position: absolute;
             top: calc(100% + 0.55rem);
-            left: 0;
-            min-width: 210px;
             padding: 0.2rem 0;
             background: transparent;
             border: none;
@@ -145,14 +151,26 @@
                 visibility 0.32s;
         }
 
-        .social-nav:hover .social-menu,
-        .social-nav.open .social-menu {
+        .social-nav .dropdown-menu {
+            left: 0;
+            min-width: 210px;
+            align-items: flex-start;
+        }
+
+        .lang-nav .dropdown-menu {
+            right: 0;
+            min-width: 145px;
+            align-items: flex-end;
+        }
+
+        .top-dropdown:hover .dropdown-menu,
+        .top-dropdown.open .dropdown-menu {
             opacity: 1;
             visibility: visible;
             transform: translateY(0);
         }
 
-        .social-item {
+        .dropdown-item {
             display: inline-flex;
             align-items: center;
             gap: 0.65rem;
@@ -165,34 +183,42 @@
             font-size: 0.88rem;
             font-weight: 500;
             letter-spacing: 0.05em;
+            cursor: pointer;
             opacity: 0;
-            transform: translateX(-10px);
             transition:
                 opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
                 transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
                 color 0.25s ease;
         }
 
-        .social-nav:hover .social-item,
-        .social-nav.open .social-item {
+        .social-nav .dropdown-item {
+            transform: translateX(-10px);
+        }
+
+        .lang-nav .dropdown-item {
+            transform: translateX(10px);
+        }
+
+        .top-dropdown:hover .dropdown-item,
+        .top-dropdown.open .dropdown-item {
             opacity: 1;
             transform: translateX(0);
         }
 
-        .social-nav:hover .social-item:nth-child(1),
-        .social-nav.open .social-item:nth-child(1) { transition-delay: 0.04s; }
-        .social-nav:hover .social-item:nth-child(2),
-        .social-nav.open .social-item:nth-child(2) { transition-delay: 0.09s; }
-        .social-nav:hover .social-item:nth-child(3),
-        .social-nav.open .social-item:nth-child(3) { transition-delay: 0.14s; }
+        .top-dropdown:hover .dropdown-item:nth-child(1),
+        .top-dropdown.open .dropdown-item:nth-child(1) { transition-delay: 0.04s; }
+        .top-dropdown:hover .dropdown-item:nth-child(2),
+        .top-dropdown.open .dropdown-item:nth-child(2) { transition-delay: 0.09s; }
+        .top-dropdown:hover .dropdown-item:nth-child(3),
+        .top-dropdown.open .dropdown-item:nth-child(3) { transition-delay: 0.14s; }
 
-        .social-item .item-arrow {
+        .dropdown-item .item-arrow {
             color: rgba(214, 199, 178, 0.45);
             font-weight: 500;
             transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
         }
 
-        .social-item svg {
+        .dropdown-item svg {
             width: 15px;
             height: 15px;
             flex-shrink: 0;
@@ -200,23 +226,40 @@
             transition: transform 0.28s ease, opacity 0.25s ease, color 0.25s ease;
         }
 
-        .social-item:hover {
+        .social-nav .dropdown-item:hover {
             color: #ffffff;
             transform: translateX(6px);
         }
 
-        .social-item:hover .item-arrow {
+        .lang-nav .dropdown-item:hover {
+            color: #ffffff;
+            transform: translateX(-6px);
+        }
+
+        .dropdown-item.selected {
+            color: #f4f2ee;
+        }
+
+        .dropdown-item.selected .item-arrow,
+        .dropdown-item:hover .item-arrow {
             color: #e6d5bc;
+        }
+
+        .social-nav .dropdown-item:hover .item-arrow {
             transform: translateX(3px);
         }
 
-        .social-item:hover svg {
+        .lang-nav .dropdown-item:hover .item-arrow {
+            transform: translateX(-3px);
+        }
+
+        .dropdown-item:hover svg {
             opacity: 1;
             color: #e6d5bc;
             transform: scale(1.08);
         }
 
-        /* --- MERKEZ EDITORIAL RVSTH SAHNESİ --- */
+        /* --- MERKEZ EDITORIAL WORDMARK SAHNESİ --- */
         .stage {
             position: fixed;
             inset: 0;
@@ -255,7 +298,6 @@
             opacity: 1;
         }
 
-        /* Harfler Arası Akıcı Genişleme Düzeni */
         .wordmark {
             display: flex;
             align-items: baseline;
@@ -274,7 +316,6 @@
             gap: clamp(0.85rem, 2.8vw, 2.4rem);
         }
 
-        /* Her Bir Harf + Açılan Kelime Grubu */
         .letter-item {
             display: inline-flex;
             align-items: baseline;
@@ -346,8 +387,8 @@
             opacity: 0;
             filter: blur(8px);
             transform: translateX(-10px);
-            padding-bottom: 0.16em;
-            margin-bottom: -0.16em;
+            padding-bottom: 0.18em;
+            margin-bottom: -0.18em;
             padding-right: 0.06em;
             transition:
                 opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1),
@@ -412,9 +453,14 @@
         }
 
         @media (max-width: 768px) {
-            .social-nav {
+            .top-dropdown {
                 top: 1.5rem;
+            }
+            .social-nav {
                 left: 1.5rem;
+            }
+            .lang-nav {
+                right: 1.5rem;
             }
             .stage.play .wordmark {
                 gap: 0.55rem;
@@ -429,22 +475,22 @@
     <div class="film-grain"></div>
 
     <!-- SOL ÜST SOCIAL DROPDOWN -->
-    <nav class="social-nav" id="social-nav" aria-label="Sosyal Medya Menüsü">
-        <button type="button" class="social-trigger" id="social-trigger">
-            <span>Social</span>
+    <nav class="top-dropdown social-nav" id="social-nav" aria-label="Social Menu">
+        <button type="button" class="dropdown-trigger" id="social-trigger">
+            <span id="social-label">Social</span>
             <span class="chevron">&gt;</span>
         </button>
 
-        <div class="social-menu">
-            <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-item">
+        <div class="dropdown-menu">
+            <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="dropdown-item">
                 <span class="item-arrow">&gt;</span>
                 <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
                 </svg>
-                <span>Discord Sunucu</span>
+                <span id="discord-label">Discord Server</span>
             </a>
 
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-item">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="dropdown-item">
                 <span class="item-arrow">&gt;</span>
                 <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
@@ -452,48 +498,82 @@
                 <span>GitHub</span>
             </a>
 
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-item">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="dropdown-item">
                 <span class="item-arrow">&gt;</span>
                 <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                 </svg>
-                <span>İnstagram</span>
+                <span id="instagram-label">Instagram</span>
             </a>
         </div>
     </nav>
 
-    <!-- MERKEZ RVSTH (RUTHLESS VISION STRATEGIC THINKING HONOR) SAHNESİ -->
+    <!-- SAĞ ÜST DİL DROPDOWN (DEFAULT: EN) -->
+    <nav class="top-dropdown lang-nav" id="lang-nav" aria-label="Language Selector">
+        <button type="button" class="dropdown-trigger" id="lang-trigger">
+            <span id="current-lang-label">EN</span>
+            <span class="chevron">&gt;</span>
+        </button>
+
+        <div class="dropdown-menu">
+            <button type="button" class="dropdown-item selected" data-lang="en">
+                <span>English</span>
+                <span class="item-arrow">&lt;</span>
+            </button>
+            <button type="button" class="dropdown-item" data-lang="tr">
+                <span>Türkçe</span>
+                <span class="item-arrow">&lt;</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MERKEZ EDITORIAL WORDMARK SAHNESİ -->
     <main class="stage" id="stage">
         <div class="editorial-frame">
             <div class="hairline"></div>
-            <h1 class="wordmark" aria-label="RVSTH - Ruthless Vision Strategic Thinking Honor">
-                <span class="letter-item" aria-label="Ruthless">
-                    <span class="letter-wrap"><span class="letter">R</span></span>
-                    <span class="word-expand"><span class="word-expand-inner">uthless</span></span>
-                </span>
-                <span class="letter-item" aria-label="Vision">
-                    <span class="letter-wrap"><span class="letter">V</span></span>
-                    <span class="word-expand"><span class="word-expand-inner">ision</span></span>
-                </span>
-                <span class="letter-item" aria-label="Strategic">
-                    <span class="letter-wrap"><span class="letter">S</span></span>
-                    <span class="word-expand"><span class="word-expand-inner">trategic</span></span>
-                </span>
-                <span class="letter-item" aria-label="Thinking">
-                    <span class="letter-wrap"><span class="letter">T</span></span>
-                    <span class="word-expand"><span class="word-expand-inner">hinking</span></span>
-                </span>
-                <span class="letter-item" aria-label="Honor">
-                    <span class="letter-wrap"><span class="letter">H</span></span>
-                    <span class="word-expand"><span class="word-expand-inner">onor</span></span>
-                </span>
-            </h1>
+            <h1 class="wordmark" id="wordmark" aria-label="RVSTH - Ruthless Vision Strategic Thinking Honor"></h1>
             <div class="hairline"></div>
         </div>
     </main>
 
     <script>
-        // --- 1. WEBSITE BAŞLIĞI (@rvsth YAZILIP SİLİNME ANİMASYONU) ---
+        // --- 1. DİL VERİLERİ (DEFAULT: İNGİLİZCE) ---
+        const translations = {
+            en: {
+                htmlLang: "en",
+                code: "EN",
+                social: "Social",
+                discord: "Discord Server",
+                instagram: "Instagram",
+                ariaLabel: "RVSTH - Ruthless Vision Strategic Thinking Honor",
+                items: [
+                    { initial: "R", rest: "uthless", full: "Ruthless" },
+                    { initial: "V", rest: "ision", full: "Vision" },
+                    { initial: "S", rest: "trategic", full: "Strategic" },
+                    { initial: "T", rest: "hinking", full: "Thinking" },
+                    { initial: "H", rest: "onor", full: "Honor" }
+                ]
+            },
+            tr: {
+                htmlLang: "tr",
+                code: "TR",
+                social: "Sosyal",
+                discord: "Discord Sunucu",
+                instagram: "İnstagram",
+                ariaLabel: "AVSDO - Acımasız Vizyon Stratejik Düşünce Onur",
+                items: [
+                    { initial: "A", rest: "cımasız", full: "Acımasız" },
+                    { initial: "V", rest: "izyon", full: "Vizyon" },
+                    { initial: "S", rest: "tratejik", full: "Stratejik" },
+                    { initial: "D", rest: "üşünce", full: "Düşünce" },
+                    { initial: "O", rest: "nur", full: "Onur" }
+                ]
+            }
+        };
+
+        let currentLang = "en";
+
+        // --- 2. WEBSITE BAŞLIĞI (@rvsth YAZILIP SİLİNME ANİMASYONU) ---
         const titleTarget = "@rvsth";
         let titleIndex = 0;
         let isDeletingTitle = false;
@@ -521,22 +601,16 @@
 
         animateTabTitle();
 
-        // --- 2. SOCIAL DROPDOWN KONTROLÜ ---
-        const socialNav = document.getElementById("social-nav");
-        const socialTrigger = document.getElementById("social-trigger");
-
-        socialNav.addEventListener("click", (e) => {
-            e.stopPropagation();
-        });
-
-        socialTrigger.addEventListener("click", () => {
-            socialNav.classList.toggle("open");
-        });
-
-        // --- 3. HARF GENİŞLEME & AÇILIŞ ANİMASYONU ---
+        // --- 3. WORDMARK OLUŞTURMA & DİL DEĞİŞTİRME ---
         const stage = document.getElementById("stage");
+        const wordmarkEl = document.getElementById("wordmark");
         const ambientBg = document.getElementById("ambient-bg");
-        const letterItems = document.querySelectorAll(".letter-item");
+
+        const socialLabel = document.getElementById("social-label");
+        const discordLabel = document.getElementById("discord-label");
+        const instagramLabel = document.getElementById("instagram-label");
+        const currentLangLabel = document.getElementById("current-lang-label");
+        const langOptions = document.querySelectorAll(".lang-nav .dropdown-item");
 
         function triggerEntrance() {
             stage.classList.remove("play");
@@ -544,26 +618,83 @@
             stage.classList.add("play");
         }
 
-        window.addEventListener("DOMContentLoaded", () => {
-            requestAnimationFrame(triggerEntrance);
+        function renderLanguage(lang) {
+            const data = translations[lang];
+            currentLang = lang;
+
+            document.documentElement.lang = data.htmlLang;
+            currentLangLabel.textContent = data.code;
+            socialLabel.textContent = data.social;
+            discordLabel.textContent = data.discord;
+            instagramLabel.textContent = data.instagram;
+            wordmarkEl.setAttribute("aria-label", data.ariaLabel);
+
+            langOptions.forEach((btn) => {
+                btn.classList.toggle("selected", btn.dataset.lang === lang);
+            });
+
+            wordmarkEl.innerHTML = data.items
+                .map(
+                    (item) => `
+                    <span class="letter-item" aria-label="${item.full}">
+                        <span class="letter-wrap"><span class="letter">${item.initial}</span></span>
+                        <span class="word-expand"><span class="word-expand-inner">${item.rest}</span></span>
+                    </span>
+                `
+                )
+                .join("");
+
+            bindLetterEvents();
+            triggerEntrance();
+        }
+
+        function bindLetterEvents() {
+            const letterItems = document.querySelectorAll(".letter-item");
+            letterItems.forEach((item) => {
+                item.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const wasActive = item.classList.contains("active");
+                    letterItems.forEach((el) => el.classList.remove("active"));
+                    if (!wasActive) {
+                        item.classList.add("active");
+                    }
+                });
+            });
+        }
+
+        // --- 4. ÜST DROPDOWN MENÜ KONTROLLERİ ---
+        const socialNav = document.getElementById("social-nav");
+        const socialTrigger = document.getElementById("social-trigger");
+        const langNav = document.getElementById("lang-nav");
+        const langTrigger = document.getElementById("lang-trigger");
+
+        socialNav.addEventListener("click", (e) => e.stopPropagation());
+        langNav.addEventListener("click", (e) => e.stopPropagation());
+
+        socialTrigger.addEventListener("click", () => {
+            langNav.classList.remove("open");
+            socialNav.classList.toggle("open");
         });
 
-        // Mobil / dokunmatik cihazlarda harfe dokununca kelimeyi aç/kapat
-        letterItems.forEach((item) => {
-            item.addEventListener("click", (e) => {
-                e.stopPropagation();
-                const wasActive = item.classList.contains("active");
-                letterItems.forEach((el) => el.classList.remove("active"));
-                if (!wasActive) {
-                    item.classList.add("active");
+        langTrigger.addEventListener("click", () => {
+            socialNav.classList.remove("open");
+            langNav.classList.toggle("open");
+        });
+
+        langOptions.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const chosenLang = btn.dataset.lang;
+                langNav.classList.remove("open");
+                if (chosenLang !== currentLang) {
+                    renderLanguage(chosenLang);
                 }
             });
         });
 
-        // Boş alana tıklanınca açık menüleri kapat ve açılış animasyonunu tekrar oynat
         document.addEventListener("click", () => {
             socialNav.classList.remove("open");
-            letterItems.forEach((el) => el.classList.remove("active"));
+            langNav.classList.remove("open");
+            document.querySelectorAll(".letter-item").forEach((el) => el.classList.remove("active"));
         });
 
         stage.addEventListener("click", triggerEntrance);
@@ -574,6 +705,11 @@
             const y = ((e.clientY / window.innerHeight) * 100).toFixed(1);
             ambientBg.style.setProperty("--mx", `${x}%`);
             ambientBg.style.setProperty("--my", `${y}%`);
+        });
+
+        // Varsayılan dil (İngilizce) ile başlat
+        window.addEventListener("DOMContentLoaded", () => {
+            renderLanguage("en");
         });
     </script>
 
