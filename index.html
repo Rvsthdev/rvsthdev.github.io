@@ -442,4 +442,232 @@
                 <span id="discord-label">Discord Server</span>
             </a>
 
-            <a href
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <span class="item-arrow">&gt;</span>
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                </svg>
+                <span>GitHub</span>
+            </a>
+
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <span class="item-arrow">&gt;</span>
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                <span id="instagram-label">Instagram</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- SAĞ ÜST DİL DROPDOWN (DEFAULT: EN) -->
+    <nav class="top-dropdown lang-nav" id="lang-nav" aria-label="Language Selector">
+        <button type="button" class="dropdown-trigger" id="lang-trigger">
+            <span id="current-lang-label">EN</span>
+            <span class="chevron">&gt;</span>
+        </button>
+
+        <div class="dropdown-menu">
+            <button type="button" class="dropdown-item selected" data-lang="en">
+                <span>English</span>
+                <span class="item-arrow">&lt;</span>
+            </button>
+            <button type="button" class="dropdown-item" data-lang="tr">
+                <span>Türkçe</span>
+                <span class="item-arrow">&lt;</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MERKEZ WORDMARK SAHNESİ -->
+    <main class="stage" id="stage">
+        <h1 class="wordmark" id="wordmark" aria-label="RVSTH - Ruthless Vision Strategic Thinking Honor"></h1>
+    </main>
+
+    <script>
+        // --- 1. DİL VERİLERİ (DEFAULT: İNGİLİZCE) ---
+        const translations = {
+            en: {
+                htmlLang: "en",
+                code: "EN",
+                social: "Social",
+                discord: "Discord Server",
+                instagram: "Instagram",
+                ariaLabel: "RVSTH - Ruthless Vision Strategic Thinking Honor",
+                items: [
+                    { initial: "R", rest: "uthless", full: "Ruthless" },
+                    { initial: "V", rest: "ision", full: "Vision" },
+                    { initial: "S", rest: "trategic", full: "Strategic" },
+                    { initial: "T", rest: "hinking", full: "Thinking" },
+                    { initial: "H", rest: "onor", full: "Honor" }
+                ]
+            },
+            tr: {
+                htmlLang: "tr",
+                code: "TR",
+                social: "Sosyal",
+                discord: "Discord Sunucu",
+                instagram: "İnstagram",
+                ariaLabel: "AVSDO - Acımasız Vizyon Stratejik Düşünce Onur",
+                items: [
+                    { initial: "A", rest: "cımasız", full: "Acımasız" },
+                    { initial: "V", rest: "izyon", full: "Vizyon" },
+                    { initial: "S", rest: "tratejik", full: "Stratejik" },
+                    { initial: "D", rest: "üşünce", full: "Düşünce" },
+                    { initial: "O", rest: "nur", full: "Onur" }
+                ]
+            }
+        };
+
+        let currentLang = "en";
+
+        // --- 2. WEBSITE BAŞLIĞI (@rvsth YAZILIP SİLİNME ANİMASYONU) ---
+        const titleTarget = "@rvsth";
+        let titleIndex = 0;
+        let isDeletingTitle = false;
+
+        function animateTabTitle() {
+            const currentTitle = titleTarget.slice(0, titleIndex);
+            document.title = currentTitle || "\u200B";
+
+            let stepDelay = isDeletingTitle ? 110 : 180;
+
+            if (!isDeletingTitle && titleIndex < titleTarget.length) {
+                titleIndex++;
+            } else if (!isDeletingTitle && titleIndex === titleTarget.length) {
+                isDeletingTitle = true;
+                stepDelay = 1400;
+            } else if (isDeletingTitle && titleIndex > 0) {
+                titleIndex--;
+            } else {
+                isDeletingTitle = false;
+                stepDelay = 450;
+            }
+
+            setTimeout(animateTabTitle, stepDelay);
+        }
+
+        animateTabTitle();
+
+        // --- 3. WORDMARK OLUŞTURMA & DİL DEĞİŞTİRME ---
+        const stage = document.getElementById("stage");
+        const wordmarkEl = document.getElementById("wordmark");
+
+        const socialLabel = document.getElementById("social-label");
+        const discordLabel = document.getElementById("discord-label");
+        const instagramLabel = document.getElementById("instagram-label");
+        const currentLangLabel = document.getElementById("current-lang-label");
+        const langOptions = document.querySelectorAll(".lang-nav .dropdown-item");
+
+        function triggerEntrance() {
+            stage.classList.remove("play");
+            wordmarkEl.classList.remove("has-focus");
+            void stage.offsetWidth;
+            stage.classList.add("play");
+        }
+
+        function renderLanguage(lang) {
+            const data = translations[lang];
+            currentLang = lang;
+
+            document.documentElement.lang = data.htmlLang;
+            currentLangLabel.textContent = data.code;
+            socialLabel.textContent = data.social;
+            discordLabel.textContent = data.discord;
+            instagramLabel.textContent = data.instagram;
+            wordmarkEl.setAttribute("aria-label", data.ariaLabel);
+
+            langOptions.forEach((btn) => {
+                btn.classList.toggle("selected", btn.dataset.lang === lang);
+            });
+
+            wordmarkEl.innerHTML = data.items
+                .map(
+                    (item) => `
+                    <span class="letter-item" aria-label="${item.full}">
+                        <span class="letter-wrap"><span class="letter">${item.initial}</span></span>
+                        <span class="word-expand"><span class="word-expand-inner">${item.rest}</span></span>
+                    </span>
+                `
+                )
+                .join("");
+
+            bindLetterEvents();
+            triggerEntrance();
+        }
+
+        function bindLetterEvents() {
+            const letterItems = document.querySelectorAll(".letter-item");
+
+            letterItems.forEach((item) => {
+                item.addEventListener("mouseenter", () => {
+                    wordmarkEl.classList.add("has-focus");
+                });
+
+                item.addEventListener("mouseleave", () => {
+                    if (!document.querySelector(".letter-item.active")) {
+                        wordmarkEl.classList.remove("has-focus");
+                    }
+                });
+
+                // Dokunmatik / mobil tıklama desteği
+                item.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const wasActive = item.classList.contains("active");
+                    letterItems.forEach((el) => el.classList.remove("active"));
+                    if (!wasActive) {
+                        item.classList.add("active");
+                        wordmarkEl.classList.add("has-focus");
+                    } else {
+                        wordmarkEl.classList.remove("has-focus");
+                    }
+                });
+            });
+        }
+
+        // --- 4. ÜST DROPDOWN MENÜ KONTROLLERİ ---
+        const socialNav = document.getElementById("social-nav");
+        const socialTrigger = document.getElementById("social-trigger");
+        const langNav = document.getElementById("lang-nav");
+        const langTrigger = document.getElementById("lang-trigger");
+
+        socialNav.addEventListener("click", (e) => e.stopPropagation());
+        langNav.addEventListener("click", (e) => e.stopPropagation());
+
+        socialTrigger.addEventListener("click", () => {
+            langNav.classList.remove("open");
+            socialNav.classList.toggle("open");
+        });
+
+        langTrigger.addEventListener("click", () => {
+            socialNav.classList.remove("open");
+            langNav.classList.toggle("open");
+        });
+
+        langOptions.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const chosenLang = btn.dataset.lang;
+                langNav.classList.remove("open");
+                if (chosenLang !== currentLang) {
+                    renderLanguage(chosenLang);
+                }
+            });
+        });
+
+        document.addEventListener("click", () => {
+            socialNav.classList.remove("open");
+            langNav.classList.remove("open");
+            wordmarkEl.classList.remove("has-focus");
+            document.querySelectorAll(".letter-item").forEach((el) => el.classList.remove("active"));
+        });
+
+        stage.addEventListener("click", triggerEntrance);
+
+        // Varsayılan dil (İngilizce) ile başlat
+        window.addEventListener("DOMContentLoaded", () => {
+            renderLanguage("en");
+        });
+    </script>
+
+</body>
+</html>
