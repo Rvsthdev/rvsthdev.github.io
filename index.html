@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RVSTH</title>
 
-    <!-- Özel 4 Çizgili R Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23000000'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='3.8' stroke-linecap='butt'%3E%3Cline x1='22' y1='18' x2='22' y2='82'/%3E%3Cline x1='29' y1='18' x2='29' y2='82'/%3E%3Cline x1='36' y1='18' x2='36' y2='82'/%3E%3Cline x1='43' y1='18' x2='43' y2='82'/%3E%3Cpath d='M43 20 H60 A18 18 0 0 1 60 56 H43'/%3E%3Cpath d='M43 27 H60 A11 11 0 0 1 60 49 H43'/%3E%3Cpath d='M43 34 H60 A4 4 0 0 1 60 42 H43'/%3E%3Cline x1='56' y1='56' x2='72' y2='82'/%3E%3Cline x1='64' y1='56' x2='80' y2='82'/%3E%3Cline x1='72' y1='56' x2='88' y2='82'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -18,189 +19,206 @@
         html, body {
             width: 100%;
             height: 100%;
-            background-color: #000000;
+            background-color: #030303;
             overflow: hidden;
             user-select: none;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .center-stage {
+        .stage {
             position: fixed;
             inset: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2.5rem;
-            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.035) 0%, rgba(0, 0, 0, 1) 68%);
+            perspective: 1000px;
+            background: radial-gradient(
+                circle at var(--mx, 50%) var(--my, 50%),
+                rgba(255, 255, 255, 0.06) 0%,
+                rgba(3, 3, 3, 1) 58%
+            );
         }
 
-        .logo-wrapper {
+        .brand-container {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 2.5rem;
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+
+        /* Merkezden açılan ince lazer/ışık çizgisi */
+        .horizon-line {
+            position: absolute;
+            left: 50%;
+            top: 50%;
             width: 100%;
-            max-width: 960px;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.85) 50%,
+                transparent 100%
+            );
+            transform: translate(-50%, -50%) scaleX(0);
             opacity: 0;
-            transform: scale(1.045);
-            animation: stageEntrance 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            pointer-events: none;
         }
 
-        .rvsth-svg {
-            width: 100%;
-            height: auto;
-            overflow: visible;
-            filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.08));
-            transition: filter 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            animation: ambientGlow 5s ease-in-out 2.6s infinite alternate;
+        .stage.play .horizon-line {
+            animation: lineSweep 1.15s cubic-bezier(0.19, 1, 0.22, 1) forwards;
         }
 
-        .logo-wrapper:hover .rvsth-svg {
-            filter: drop-shadow(0 0 36px rgba(255, 255, 255, 0.22));
-            transform: scale(1.012);
+        .wordmark {
+            display: flex;
+            align-items: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(3.2rem, 13.5vw, 10.5rem);
+            line-height: 1;
+            letter-spacing: 0.36em;
+            margin-right: -0.36em; /* letter-spacing optik merkezleme */
+            transition: letter-spacing 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        margin-right 1.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .rvsth-svg path,
-        .rvsth-svg line {
-            fill: none;
-            stroke: #ffffff;
-            stroke-width: 6.4;
-            stroke-linecap: butt;
-            stroke-linejoin: miter;
-            stroke-dasharray: 720;
-            stroke-dashoffset: 720;
-            animation: smoothDraw 2.3s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        .stage.play .wordmark {
+            letter-spacing: 0.14em;
+            margin-right: -0.14em;
         }
 
-        /* Harf ve paralel çizgi katmanlı geçiş gecikmeleri */
-        .letter-r .s1 { animation-delay: 0.10s; }
-        .letter-r .s2 { animation-delay: 0.14s; }
-        .letter-r .s3 { animation-delay: 0.18s; }
-        .letter-r .s4 { animation-delay: 0.22s; }
-
-        .letter-v .s1 { animation-delay: 0.28s; }
-        .letter-v .s2 { animation-delay: 0.32s; }
-        .letter-v .s3 { animation-delay: 0.36s; }
-        .letter-v .s4 { animation-delay: 0.40s; }
-
-        .letter-s .s1 { animation-delay: 0.46s; }
-        .letter-s .s2 { animation-delay: 0.50s; }
-        .letter-s .s3 { animation-delay: 0.54s; }
-        .letter-s .s4 { animation-delay: 0.58s; }
-
-        .letter-t .s1 { animation-delay: 0.64s; }
-        .letter-t .s2 { animation-delay: 0.68s; }
-        .letter-t .s3 { animation-delay: 0.72s; }
-        .letter-t .s4 { animation-delay: 0.76s; }
-
-        .letter-h .s1 { animation-delay: 0.82s; }
-        .letter-h .s2 { animation-delay: 0.86s; }
-        .letter-h .s3 { animation-delay: 0.90s; }
-        .letter-h .s4 { animation-delay: 0.94s; }
-
-        @keyframes stageEntrance {
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
+        .char-mask {
+            display: inline-block;
+            overflow: hidden;
+            padding: 0.08em 0.02em;
         }
 
-        @keyframes smoothDraw {
-            to {
-                stroke-dashoffset: 0;
-            }
+        .char {
+            display: inline-block;
+            background: linear-gradient(
+                115deg,
+                #ffffff 0%,
+                #ffffff 42%,
+                #8f8f8f 50%,
+                #ffffff 58%,
+                #d4d4d4 100%
+            );
+            background-size: 240% 100%;
+            background-position: 100% 0;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0;
+            filter: blur(14px);
+            transform: translateY(115%) scale(0.9);
+            will-change: transform, opacity, filter, background-position;
         }
 
-        @keyframes ambientGlow {
+        .stage.play .char {
+            animation:
+                charReveal 1.25s cubic-bezier(0.16, 1, 0.3, 1) var(--delay) forwards,
+                metallicShimmer 4.5s ease-in-out calc(var(--delay) + 1.4s) infinite;
+        }
+
+        .char-mask:nth-child(1) .char { --delay: 0.18s; }
+        .char-mask:nth-child(2) .char { --delay: 0.26s; }
+        .char-mask:nth-child(3) .char { --delay: 0.34s; }
+        .char-mask:nth-child(4) .char { --delay: 0.42s; }
+        .char-mask:nth-child(5) .char { --delay: 0.50s; }
+
+        @keyframes lineSweep {
             0% {
-                filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.06));
+                transform: translate(-50%, -50%) scaleX(0);
+                opacity: 0;
+            }
+            35% {
+                transform: translate(-50%, -50%) scaleX(1.05);
+                opacity: 1;
             }
             100% {
-                filter: drop-shadow(0 0 34px rgba(255, 255, 255, 0.18));
+                transform: translate(-50%, -50%) scaleX(1.2);
+                opacity: 0;
             }
         }
 
-        @media (max-width: 768px) {
-            .center-stage {
-                padding: 1.5rem;
+        @keyframes charReveal {
+            0% {
+                opacity: 0;
+                filter: blur(14px);
+                transform: translateY(115%) scale(0.9);
+            }
+            60% {
+                opacity: 1;
+                filter: blur(0);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes metallicShimmer {
+            0%, 65% {
+                background-position: 100% 0;
+            }
+            100% {
+                background-position: -140% 0;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="center-stage">
-        <div class="logo-wrapper">
-            <svg class="rvsth-svg" viewBox="0 0 1120 260" xmlns="http://www.w3.org/2000/svg" aria-label="RVSTH">
-
-                <!-- R HARFİ -->
-                <g class="letter-r">
-                    <line class="s1" x1="20" y1="20" x2="20" y2="240" />
-                    <line class="s2" x1="33" y1="20" x2="33" y2="240" />
-                    <line class="s3" x1="46" y1="20" x2="46" y2="240" />
-                    <line class="s4" x1="59" y1="20" x2="59" y2="240" />
-
-                    <path class="s1" d="M 59 23.25 H 125 A 62 62 0 0 1 125 147.25 H 59" />
-                    <path class="s2" d="M 59 36.25 H 125 A 49 49 0 0 1 125 134.25 H 59" />
-                    <path class="s3" d="M 59 49.25 H 125 A 36 36 0 0 1 125 121.25 H 59" />
-                    <path class="s4" d="M 59 62.25 H 125 A 23 23 0 0 1 125 108.25 H 59" />
-
-                    <line class="s1" x1="112" y1="147.25" x2="152" y2="240" />
-                    <line class="s2" x1="126" y1="147.25" x2="166" y2="240" />
-                    <line class="s3" x1="140" y1="147.25" x2="180" y2="240" />
-                    <line class="s4" x1="154" y1="147.25" x2="194" y2="240" />
-                </g>
-
-                <!-- V HARFİ -->
-                <g class="letter-v">
-                    <line class="s1" x1="230" y1="20" x2="310" y2="240" />
-                    <line class="s2" x1="244" y1="20" x2="324" y2="240" />
-                    <line class="s3" x1="258" y1="20" x2="338" y2="240" />
-                    <line class="s4" x1="272" y1="20" x2="352" y2="240" />
-
-                    <line class="s4" x1="352" y1="240" x2="432" y2="20" />
-                    <line class="s3" x1="338" y1="240" x2="418" y2="20" />
-                    <line class="s2" x1="324" y1="240" x2="404" y2="20" />
-                    <line class="s1" x1="310" y1="240" x2="390" y2="20" />
-                </g>
-
-                <!-- S HARFİ -->
-                <g class="letter-s">
-                    <path class="s1" d="M 605 40 A 76 58 0 0 0 492 78 C 492 128, 618 122, 618 182 A 76 58 0 0 1 482 215" />
-                    <path class="s2" d="M 594 50 A 63 45 0 0 0 505 78 C 505 117, 605 112, 605 182 A 63 45 0 0 1 493 205" />
-                    <path class="s3" d="M 583 60 A 50 32 0 0 0 518 78 C 518 106, 592 102, 592 182 A 50 32 0 0 1 504 195" />
-                    <path class="s4" d="M 572 70 A 37 19 0 0 0 531 78 C 531 95, 579 92, 579 182 A 37 19 0 0 1 515 185" />
-                </g>
-
-                <!-- T HARFİ -->
-                <g class="letter-t">
-                    <line class="s1" x1="665" y1="23.25" x2="855" y2="23.25" />
-                    <line class="s2" x1="665" y1="36.25" x2="855" y2="36.25" />
-                    <line class="s3" x1="665" y1="49.25" x2="855" y2="49.25" />
-                    <line class="s4" x1="665" y1="62.25" x2="855" y2="62.25" />
-
-                    <line class="s1" x1="740.5" y1="62.25" x2="740.5" y2="240" />
-                    <line class="s2" x1="753.5" y1="62.25" x2="753.5" y2="240" />
-                    <line class="s3" x1="766.5" y1="62.25" x2="766.5" y2="240" />
-                    <line class="s4" x1="779.5" y1="62.25" x2="779.5" y2="240" />
-                </g>
-
-                <!-- H HARFİ -->
-                <g class="letter-h">
-                    <line class="s1" x1="900" y1="20" x2="900" y2="240" />
-                    <line class="s2" x1="913" y1="20" x2="913" y2="240" />
-                    <line class="s3" x1="926" y1="20" x2="926" y2="240" />
-                    <line class="s4" x1="939" y1="20" x2="939" y2="240" />
-
-                    <line class="s1" x1="939" y1="110.5" x2="1061" y2="110.5" />
-                    <line class="s2" x1="939" y1="123.5" x2="1061" y2="123.5" />
-                    <line class="s3" x1="939" y1="136.5" x2="1061" y2="136.5" />
-                    <line class="s4" x1="939" y1="149.5" x2="1061" y2="149.5" />
-
-                    <line class="s1" x1="1061" y1="20" x2="1061" y2="240" />
-                    <line class="s2" x1="1074" y1="20" x2="1074" y2="240" />
-                    <line class="s3" x1="1087" y1="20" x2="1087" y2="240" />
-                    <line class="s4" x1="1100" y1="20" x2="1100" y2="240" />
-                </g>
-
-            </svg>
+    <main class="stage" id="stage">
+        <div class="brand-container" id="brand" title="Animasyonu tekrar oynat">
+            <div class="horizon-line"></div>
+            <h1 class="wordmark" aria-label="RVSTH">
+                <span class="char-mask"><span class="char">R</span></span>
+                <span class="char-mask"><span class="char">V</span></span>
+                <span class="char-mask"><span class="char">S</span></span>
+                <span class="char-mask"><span class="char">T</span></span>
+                <span class="char-mask"><span class="char">H</span></span>
+            </h1>
         </div>
-    </div>
+    </main>
+
+    <script>
+        const stage = document.getElementById('stage');
+        const brand = document.getElementById('brand');
+
+        // Sayfa yüklendiğinde animasyonu başlat
+        requestAnimationFrame(() => {
+            stage.classList.add('play');
+        });
+
+        // Tıklandığında yazılış animasyonunu baştan oynat
+        brand.addEventListener('click', () => {
+            stage.classList.remove('play');
+            void stage.offsetWidth;
+            stage.classList.add('play');
+        });
+
+        // Fare hareketine göre hafif 3B eğim ve ışık takibi
+        window.addEventListener('mousemove', (e) => {
+            const xRatio = e.clientX / window.innerWidth;
+            const yRatio = e.clientY / window.innerHeight;
+
+            stage.style.setProperty('--mx', `${(xRatio * 100).toFixed(1)}%`);
+            stage.style.setProperty('--my', `${(yRatio * 100).toFixed(1)}%`);
+
+            const rotateY = (xRatio - 0.5) * 14;
+            const rotateX = (0.5 - yRatio) * 14;
+            brand.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        });
+
+        window.addEventListener('mouseleave', () => {
+            brand.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+    </script>
 
 </body>
 </html>
